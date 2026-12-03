@@ -2,6 +2,14 @@
 
 WebPulse anticipates network degradation from measured probes and observed application goodput. The inspection workspace adjusts imagery, prepares an offline inspection pack, moves queries into a Web Worker, and saves edits to an IndexedDB outbox. Recovery replays queued edits with idempotency keys and surfaces version conflicts.
 
+## Hosted demo
+
+Open [WebPulse FieldOps](https://webpulse-fieldops.vercel.app). Vercel serves the Next.js console and rewrites same-origin API requests to one Fastify instance on Render Free. One API process keeps a run's sessions and bandwidth budget together.
+
+The API may take about a minute to wake after 15 minutes without traffic. The hosted demo uses synthetic assets and visitor-scoped incidents. Locally saved outbox entries remain in the browser. The server ledger has in-memory storage and resets on a Render restart.
+
+The Vercel project uses `apps/web` as its root and Node.js 24.x. Production configuration supplies `API_ORIGIN` and `NEXT_PUBLIC_WEBPULSE_VISITOR_SCOPES=1`. The linked project can be redeployed with `vercel deploy --prod` from the repository root.
+
 ## Run the production build
 
 ```sh

@@ -27,6 +27,8 @@ for (const [name, engine, width] of [['Chromium', chromium, 1440], ['Firefox', f
     await context.setOffline(true)
     assert.deepEqual(await page.evaluate(async () => {
       const headers = {'X-WebPulse-Cache': 'prefer'}
+      const operator = localStorage.getItem('webpulse-operator')
+      if (operator) headers['X-Operator-Id'] = operator
       const cached = await fetch('/api/v1/assets', {headers})
       const bypassed = await fetch('/api/v1/assets?_rsc=smoke', {headers}).catch(() => null)
       return [cached.ok, cached.headers.get('X-WebPulse-Cache'), bypassed === null]
