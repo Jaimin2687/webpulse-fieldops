@@ -1,0 +1,36 @@
+{
+  "name": "webpulse",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.33.2",
+  "engines": {
+    "node": "^22.23.4 || ^24.22.1 || ^26.12.1"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter webpulse --filter @webpulse/web run dev:workspace",
+    "start": "node --import tsx apps/server/src/main.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p apps/web/tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "bench:phase1": "node --import tsx benchmarks/phase1.ts",
+    "build": "pnpm typecheck && pnpm --filter @webpulse/web build",
+    "dev:api": "node --watch --import tsx apps/server/src/main.ts",
+    "dev:workspace": "pnpm dev:api",
+    "test:browser": "node scripts/browser-smoke.mjs",
+    "bench:browser": "node scripts/benchmark.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^24.0.0",
+    "@vitest/coverage-v8": "^4.1.0",
+    "eslint": "^9.39.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.50.0",
+    "vitest": "^4.1.0",
+    "@webpulse/pulse-core": "workspace:*",
+    "@webpulse/chaos-engine": "workspace:*",
+    "@playwright/test": "^1.58.0"
+  }
+}

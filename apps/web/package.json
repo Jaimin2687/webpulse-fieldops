@@ -1,0 +1,25 @@
+{
+  "name": "@webpulse/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:sw": "node scripts/build-sw.mjs",
+    "dev": "pnpm build:sw && next dev",
+    "build": "pnpm build:sw && next build",
+    "start": "next start",
+    "dev:workspace": "pnpm dev"
+  },
+  "dependencies": {
+    "@webpulse/chaos-engine": "workspace:*",
+    "@webpulse/pulse-core": "workspace:*",
+    "next": "^16.4.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.3.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19"
+  }
+}

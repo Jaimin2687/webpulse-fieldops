@@ -1,0 +1,7 @@
+{
+  "name":"@webpulse/server","private":true,"type":"module",
+  "dependencies":{
+    "@webpulse/chaos-engine":"workspace:*","@webpulse/pulse-core":"workspace:*",
+    "fastify":"5.12.8","redis":"^5.10.0","zod":"^4.3.0"
+  }
+}

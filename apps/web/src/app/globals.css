@@ -1,0 +1,156 @@
+:root {
+  color-scheme: dark;
+  --base: #101513;
+  --pane: #161e1a;
+  --inset: #111a15;
+  --line: #324039;
+  --text: #edf4ee;
+  --muted: #a5b6ac;
+  --green: #baf28a;
+  --amber: #ffda82;
+  --orange: #ffae80;
+  --red: #ff9a9a;
+  --cyan: #90dcf1;
+  --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+* {box-sizing: border-box}
+html {min-width: 0; scroll-padding-top: 5rem}
+body {margin: 0; background: var(--base); color: var(--text); font: 14px/1.5 var(--sans)}
+h1,h2,h3,p,ul {margin: 0}
+h1,h2,h3 {line-height: 1.16; overflow-wrap: anywhere}
+h1 {font-size: clamp(2rem, 4.4vw, 4rem); letter-spacing: -.04em; font-weight: 650}
+h2 {font-size: 1.2rem; letter-spacing: -.02em}
+h3 {font-size: 1rem}
+button,input,select,textarea {font: inherit}
+button,input,select,textarea,summary {min-height: 42px}
+button,select,summary {cursor: pointer}
+button {
+  border: 1px solid var(--line); background: var(--pane); color: var(--text);
+  padding: .55rem .9rem; min-width: 0;
+  transition: background-color 140ms var(--ease), border-color 140ms var(--ease), transform 120ms var(--ease);
+}
+button:hover:not([disabled]) {background: #23332a; border-color: var(--muted)}
+button:active:not([disabled]) {transform: scale(.98)}
+button:disabled {opacity: .62; cursor: wait}
+.primary {background: var(--green); border-color: var(--green); color: #182416; font-weight: 720}
+.primary:hover:not([disabled]) {background: #d3ffa6; border-color: #d3ffa6}
+input,select,textarea {width: 100%; border: 1px solid var(--line); background: var(--inset); color: var(--text); padding: .55rem .65rem}
+textarea {resize: vertical}
+label {display: grid; gap: .35rem; font-weight: 590}
+label > :is(input,select,textarea) {font-weight: 400}
+a {color: var(--green); text-underline-offset: .23em}
+:focus-visible {outline: 2px solid var(--green); outline-offset: 3px}
+::selection {color: #142319; background: var(--green)}
+.skip {position: fixed; left: 1rem; top: 1rem; background: var(--base); padding: .75rem; z-index: 10; transform: translateY(-160%)}
+.skip:focus {transform: translateY(0)}
+.shell {width: min(100% - 3rem, 1400px); margin-inline: auto}
+.mono {font-family: var(--mono); font-variant-numeric: tabular-nums}
+.muted {color: var(--muted)}
+.error {color: var(--red); overflow-wrap: anywhere}
+.top {border-bottom: 1px solid var(--line); background: var(--base); position: sticky; top: 0; z-index: 3}
+.top-inner {display: flex; gap: 1.25rem; justify-content: space-between; align-items: center; min-height: 65px}
+.wordmark {display: inline-flex; align-items: center; gap: .65rem; color: var(--text); font-size: 1.14rem; font-weight: 730; text-decoration: none; white-space: nowrap}
+.wordmark svg {width: 1.55rem; height: 1.55rem; color: var(--green)}
+.nav {display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap}
+.nav a {color: var(--muted); text-decoration: none}
+.nav a:hover {color: var(--text); text-decoration: underline}
+.intro {display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; padding: 2.2rem 0 1.45rem}
+.intro p {margin-top: .55rem; color: var(--muted)}
+.intro button {white-space: nowrap}
+.entrance {animation: show 290ms var(--ease) both}
+@keyframes show {from {opacity: .82; transform: translateY(4px)} to {opacity: 1; transform: translateY(0)}}
+.pulse {display: grid; grid-template-columns: 1.15fr 1fr 1fr 1fr 1fr; border: 1px solid var(--line); background: var(--pane); margin: 0 0 1.5rem}
+.pulse > div {min-width: 0; padding: .7rem .9rem; border-inline-end: 1px solid var(--line)}
+.pulse > div:last-child {border: 0}
+.pulse-label {display: block; color: var(--muted); font-size: .76rem; margin-bottom: .2rem}
+.pulse-value {font-weight: 645; font-size: 1rem; overflow-wrap: anywhere}
+.heartbeat {display: flex; align-items: center; gap: .45rem}
+.heartbeat-dot {width: .5rem; height: .5rem; background: currentColor; flex: none}
+.state-OPTIMAL {color: var(--green)}
+.state-PRE_DEGRADATION {color: var(--amber)}
+.state-CONSTRAINED {color: var(--orange)}
+.state-OFFLINE_AUTONOMOUS {color: var(--red)}
+.state-RECOVERY_SYNC {color: var(--cyan)}
+.spark {display: block; width: 100%; height: 1rem; color: var(--green)}
+.workspace {display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.33fr) minmax(0, .86fr); border: 1px solid var(--line)}
+.workspace > * {min-width: 0; border-inline-end: 1px solid var(--line)}
+.workspace > :last-child {border: 0}
+.panel {background: var(--pane)}
+.panel-heading {display: flex; gap: .7rem; align-items: baseline; justify-content: space-between; padding: .95rem 1rem; border-bottom: 1px solid var(--line)}
+.panel-heading span {color: var(--muted); font-size: .78rem}
+.filters {display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; padding: .85rem 1rem}
+.filters > :first-child {grid-column: 1/-1}
+.filters label {font-size: .76rem}
+.asset-list {padding: 0; list-style: none; margin: 0; max-height: 24rem; min-height: 14rem; overflow: auto}
+.asset-list button {width: 100%; display: grid; grid-template-columns: minmax(0,1fr) auto; text-align: left; background: transparent; border: 0; border-top: 1px solid var(--line); padding: .65rem 1rem}
+.asset-list button[aria-pressed="true"] {background: #2b3a2e; color: var(--green)}
+.asset-list strong,.asset-list small {display: block; overflow-wrap: anywhere}
+.asset-list small {color: var(--muted); margin-top: .13rem}
+.asset-list .score {align-self: center; margin-left: .5rem}
+.empty {padding: .8rem 1rem; color: var(--muted)}
+.inspection {display: flex; flex-direction: column}
+.inspection-name {padding: .85rem 1rem; display: flex; align-items: start; justify-content: space-between; gap: .75rem}
+.inspection-name p {margin-top: .3rem}
+.media {position: relative; width: 100%; aspect-ratio: 1.65; background: #1c2921; overflow: hidden; display: grid; place-items: center}
+.media img {width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0}
+.media-overlay {position: absolute; inset: auto .7rem .7rem auto; background: #101913; padding: .25rem .45rem; color: var(--green); font-size: .75rem}
+.fact-list {display: grid; grid-template-columns: repeat(2,1fr); margin: 0; padding: 0}
+.fact-list > div {padding: .65rem 1rem; border-bottom: 1px solid var(--line)}
+.fact-list dt {color: var(--muted); font-size: .78rem}
+.fact-list dd {margin: .13rem 0 0}
+.form {display: grid; gap: .8rem; padding: .85rem 1rem 1rem}
+.form button {justify-self: start}
+.form-status {min-height: 1.3rem}
+.activity {border-top: 1px solid var(--line); padding: .7rem 1rem}
+.activity ul {padding: 0; list-style: none}
+.activity li {padding: .42rem 0; overflow-wrap: anywhere}
+.conflict {border: 1px solid var(--orange); padding: .55rem; display: grid; gap: .45rem; margin-bottom: .4rem}
+.button-row {display: flex; flex-wrap: wrap; gap: .5rem}
+.section {margin-top: 1.5rem; border: 1px solid var(--line); background: var(--pane)}
+.benchmark-body {padding: 1rem; display: grid; gap: .9rem}
+.benchmark-controls {display: flex; flex-wrap: wrap; align-items: end; gap: .55rem}
+.benchmark-controls label {min-width: min(100%, 14rem)}
+.progress {color: var(--muted); display: grid; gap: .45rem}
+.progress progress {width: 100%; height: .4rem; border: 0; accent-color: var(--green); background: var(--inset)}
+.compare {width: 100%; border-collapse: collapse; table-layout: fixed}
+.compare th,.compare td {text-align: left; padding: .65rem .6rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere}
+.compare th[scope="row"] {font-weight: 500}
+.compare thead th:last-child {color: var(--green)}
+.log {margin-top: 1.5rem; border-block: 1px solid var(--line)}
+.log summary {display: flex; align-items: center; font-weight: 630}
+.log summary::after {content: '+'; margin-left: auto}
+.log[open] summary::after {content: '−'}
+.log ul {margin-bottom: .85rem; padding: 0; list-style: none; max-height: 16rem; overflow: auto}
+.log li {padding: .36rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere}
+.footer {display: flex; flex-wrap: wrap; justify-content: space-between; gap: .45rem; padding: 1rem 0 1.6rem; color: var(--muted); font-size: .75rem}
+@media (max-width: 960px) {
+  .workspace {grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr)}
+  .workspace > :nth-child(2) {border-inline-end: 0}
+  .workspace > :last-child {grid-column: 1/-1; border-top: 1px solid var(--line)}
+}
+@media (max-width: 620px) {
+  .shell {width: calc(100% - 1.5rem)}
+  .top-inner,.nav {gap: .65rem}
+  .nav a {font-size: .78rem}
+  .intro {align-items: start; flex-direction: column; padding-block: 1.15rem 1rem; gap: .8rem}
+  .pulse {grid-template-columns: repeat(2, minmax(0,1fr))}
+  .pulse > div {border-bottom: 1px solid var(--line); padding: .55rem .7rem}
+  .pulse > div:nth-child(even) {border-inline-end: 0}
+  .pulse > :last-child {grid-column: 1/-1}
+  .workspace {grid-template-columns: minmax(0,1fr)}
+  .workspace > * {border-inline-end: 0}
+  .workspace > :nth-child(2) {border-top: 1px solid var(--line)}
+  .asset-list {min-height: 0; max-height: 12.2rem}
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after {animation-duration: .01ms !important; transition-duration: .01ms !important}
+}
+.banner {margin-bottom: .75rem}
+.query-result {margin-top: .6rem; overflow-wrap: anywhere}
+.review {overflow-wrap: anywhere; display: grid; gap: .45rem}
+.score-filter {grid-column: 1/-1}
+.histogram {display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: .35rem; list-style: none; padding: 0}
+.histogram li {min-width: 0; color: var(--muted); font-size: .75rem}
+.histogram meter {display: block; width: 100%; accent-color: var(--green)}

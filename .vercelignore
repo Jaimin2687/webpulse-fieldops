@@ -1,0 +1,15 @@
+.tooling
+.taste-skill
+.submission-*
+.playwright-cli
+.env*
+coverage
+node_modules
+**/node_modules
+**/.next
+**/*.tsbuildinfo
+submission
+WebPulse-FieldOps.zip
+benchmarks/release
+benchmarks/docker-guided-tunnel.json
+apps/server/media

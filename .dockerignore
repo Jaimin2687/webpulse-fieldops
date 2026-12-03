@@ -1,0 +1,16 @@
+.git
+.tooling
+**/node_modules
+**/.next
+**/*.tsbuildinfo
+**/next-env.d.ts
+coverage
+.taste-skill
+.playwright-cli
+test-results
+playwright-report
+apps/web/public/workers
+WebPulse-FieldOps.zip
+benchmarks/final
+benchmarks/release
+benchmarks/docker-guided-tunnel.json

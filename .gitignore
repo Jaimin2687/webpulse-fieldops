@@ -1,0 +1,16 @@
+node_modules/
+.tooling/
+coverage/
+dist/
+*.tsbuildinfo
+.next/
+next-env.d.ts
+apps/web/public/sw.js
+playwright-report/
+test-results/
+apps/web/public/workers/
+.taste-skill/
+.playwright-cli/
+WebPulse-FieldOps.zip
+.vercel
+.env*
