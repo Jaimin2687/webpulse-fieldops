@@ -148,4 +148,16 @@ describe("state controller", () => {
     ctl.update(evidence(0,.8,{observation:probe(0,800)}));
     expect(ctl.update(evidence(14000,.8,{observation:probe(14000,800)}))).toBeNull();
   });
+  it("reopens replay after two uncached replies even when RTT stays above 350 ms", () => {
+    const model = new Forecaster();
+    const controller = new NetworkController();
+    const update = (observation: Observation) => controller.update(model.observe(observation));
+    update({atMs: 0, probe: "timeout"});
+    update({atMs: 3000, probe: "timeout"});
+    expect(update({atMs: 6000, probe: "timeout"})?.to).toBe("OFFLINE_AUTONOMOUS");
+    expect(update({atMs: 9000, probe: "success", rttMs: 680})).toBeNull();
+    expect(update({atMs: 12000, probe: "success", rttMs: 720})).toMatchObject({
+      to: "RECOVERY_SYNC", reason: "TWO_REACHABLE_PROBES",
+    });
+  });
 });

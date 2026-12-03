@@ -2,7 +2,7 @@ import type { Forecast } from "./forecaster.ts";
 
 export type NetworkState = "OPTIMAL" | "PRE_DEGRADATION" | "CONSTRAINED" | "OFFLINE_AUTONOMOUS" | "RECOVERY_SYNC";
 export type Reason =
-  | "THREE_PROBE_TIMEOUTS" | "THREE_UNREACHABLE_PROBES" | "TWO_HEALTHY_PROBES" | "RTT_BREACH" | "GOODPUT_BREACH"
+  | "THREE_PROBE_TIMEOUTS" | "THREE_UNREACHABLE_PROBES" | "TWO_HEALTHY_PROBES" | "TWO_REACHABLE_PROBES" | "RTT_BREACH" | "GOODPUT_BREACH"
   | "FAILURE_RATE_BREACH" | "PREDICTED_CROSSING" | "ELEVATED_RISK" | "RISK_CLEARED" | "REPLAY_RECONCILED";
 export type StateTransition = Readonly<{
   atMs: number; from: NetworkState; to: NetworkState; reason: Reason; evidence: Forecast;
@@ -29,6 +29,7 @@ export class NetworkController {
   readonly #timeouts = new Streak();
   readonly #unreachable = new Streak();
   readonly #healthy = new Streak();
+  readonly #reachable = new Streak();
   readonly #slow = new Streak();
   readonly #thin = new Streak();
   readonly #failed = new Streak();
@@ -43,6 +44,7 @@ export class NetworkController {
     this.#since ??= atMs;
     this.#timeouts.update(atMs, probe === undefined ? undefined : probe === "timeout");
     this.#unreachable.update(atMs, probe === undefined ? undefined : probe !== "success");
+    this.#reachable.update(atMs, probe === undefined ? undefined : probe === "success");
     this.#healthy.update(atMs, probe === undefined ? undefined : probe === "success" && rttMs! < 350);
     this.#slow.update(atMs, rttMs === undefined ? undefined : rttMs >= 600);
     this.#thin.update(atMs, bps === undefined ? undefined : bps < 250_000);
@@ -64,7 +66,7 @@ export class NetworkController {
     }
     if (atMs - this.#since < 3000) return null;
     if (this.#state === "OFFLINE_AUTONOMOUS") {
-      return this.#healthy.count >= 2 ? transition("RECOVERY_SYNC", "TWO_HEALTHY_PROBES") : null;
+      return this.#reachable.count >= 2 ? transition("RECOVERY_SYNC", "TWO_REACHABLE_PROBES") : null;
     }
     const breach = this.#slow.count >= 2 ? "RTT_BREACH" : this.#thin.count >= 2 ? "GOODPUT_BREACH"
       : this.#failed.count >= 2 ? "FAILURE_RATE_BREACH" : null;
